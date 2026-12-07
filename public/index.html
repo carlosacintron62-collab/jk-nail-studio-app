@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JK Nail Studio — By Leak · Siem Reap</title>
+<style>
+  :root{
+    --plum:#3b1032; --plum2:#57194a; --gold:#d4af37; --gold2:#f0d47a;
+    --bg:#faf5ee; --card:#ffffff; --ink:#2a1a26; --muted:#7a6873; --line:#e8dcc9;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink)}
+  header{background:linear-gradient(160deg,var(--plum),var(--plum2));color:#fff;padding:22px 16px 16px;text-align:center;border-bottom:4px solid var(--gold)}
+  header h1{margin:0;font-size:30px;letter-spacing:2px;color:var(--gold2)}
+  header .tag{font-style:italic;color:#f5e6c8;margin-top:2px}
+  header .city{font-size:13px;color:#e9d9ef;margin-top:4px}
+  .flags{display:flex;gap:8px;justify-content:center;margin-top:12px}
+  .flagbtn{cursor:pointer;border:2px solid transparent;background:rgba(255,255,255,.12);color:#fff;border-radius:10px;padding:6px 12px;font-size:15px;display:flex;align-items:center;gap:7px}
+  .flagbtn.active{border-color:var(--gold);background:rgba(212,175,55,.25)}
+  .flag{width:26px;height:18px;border-radius:3px;display:inline-block;overflow:hidden;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+  nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+  nav button{cursor:pointer;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;font-family:inherit;font-size:14px}
+  nav button.active{background:var(--plum);color:var(--gold2);border-color:var(--plum)}
+  main{max-width:860px;margin:0 auto;padding:16px}
+  section{display:none}
+  section.active{display:block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(59,16,50,.06)}
+  h2{color:var(--plum);margin:4px 0 10px;font-size:21px}
+  h3{color:var(--plum2);margin:12px 0 6px}
+  .announce{background:linear-gradient(120deg,#fdf3d0,#fbeec0);border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:16px}
+  .closure{background:#fdecec;border:1px solid #e5a3a3;border-radius:12px;padding:10px 14px;margin-bottom:10px}
+  table{width:100%;border-collapse:collapse}
+  td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+  tr.today td{font-weight:bold;color:var(--plum)}
+  .svc{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px solid var(--line)}
+  .svc:last-child{border-bottom:none}
+  .price{color:var(--plum2);font-weight:bold}
+  label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+  input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;font-family:inherit;font-size:15px;background:#fff}
+  textarea{min-height:74px}
+  .btn{cursor:pointer;background:var(--plum);color:var(--gold2);border:none;border-radius:10px;padding:11px 18px;font-family:inherit;font-size:15px;margin-top:12px}
+  .btn.gold{background:var(--gold);color:var(--plum)}
+  .btn.small{padding:6px 12px;font-size:13px;margin:2px}
+  .btn.ghost{background:#fff;color:var(--plum);border:1px solid var(--plum)}
+  .contactrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .contactrow a{text-decoration:none;background:var(--plum2);color:#fff;padding:10px 14px;border-radius:10px;font-size:14px}
+  .jkid{font-size:22px;color:var(--plum);background:#fdf6da;border:1px dashed var(--gold);border-radius:10px;padding:10px;text-align:center;letter-spacing:1px}
+  .muted{color:var(--muted);font-size:13px}
+  .status{font-size:12px;padding:2px 9px;border-radius:999px;background:#eee}
+  .status.pending{background:#fdeec9}.status.confirmed{background:#d9f2d9}.status.done{background:#dbe7fb}.status.cancelled{background:#f6d5d5}
+  .msg{padding:8px 11px;border-radius:12px;margin:6px 0;max-width:85%}
+  .msg.customer{background:#f3e8f7;margin-left:auto}
+  .msg.staff{background:#fdf3d0}
+  .ok{background:#e6f6e6;border:1px solid #9ccc9c;border-radius:10px;padding:10px;margin-top:10px}
+  .err{background:#fdecec;border:1px solid #e5a3a3;border-radius:10px;padding:10px;margin-top:10px}
+  footer{background:var(--plum);color:#e9d9ef;padding:18px 16px;text-align:center;font-size:13px;margin-top:20px}
+  footer a{color:var(--gold2)}
+  .privacy{font-size:12.5px;color:#5c4a55;background:#fbf7ef;border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:12px;line-height:1.5}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:560px){.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>JK NAIL STUDIO</h1>
+  <div class="tag">— <span data-i="tagline">By Leak</span> · <span data-i="indulge">Indulge Your Nails</span> —</div>
+  <div class="city" data-i="city">Siem Reap, Cambodia</div>
+  <div class="flags">
+    <button class="flagbtn active" id="btn-en" onclick="setLang('en')"><span class="flag" aria-hidden="true"><svg viewBox="0 0 26 18" width="26" height="18"><rect width="26" height="18" fill="#b22234"/><g fill="#fff"><rect y="2.8" width="26" height="1.4"/><rect y="5.6" width="26" height="1.4"/><rect y="8.4" width="26" height="1.4"/><rect y="11.2" width="26" height="1.4"/><rect y="14" width="26" height="1.4"/><rect y="16.6" width="26" height="1.4"/></g><rect width="11" height="9.7" fill="#3c3b6e"/></svg></span> English</button>
+    <button class="flagbtn" id="btn-km" onclick="setLang('km')"><span class="flag" aria-hidden="true"><svg viewBox="0 0 26 18" width="26" height="18"><rect width="26" height="4.5" fill="#032ea1"/><rect y="4.5" width="26" height="9" fill="#e00025"/><rect y="13.5" width="26" height="4.5" fill="#032ea1"/><g fill="#fff"><path d="M11 11.6v-2l.7-.9h2.6l.7.9v2h-.8V9.4H11.8v2.2z"/><rect x="12.2" y="6.9" width="1.6" height="1.6"/></g></svg></span> ខ្មែរ</button>
+  </div>
+</header>
+
+<nav id="mainnav">
+  <button data-tab="home" class="active" onclick="showTab('home')" data-i="nav_home">Home</button>
+  <button data-tab="book" onclick="showTab('book')" data-i="nav_book">Appointment Book</button>
+  <button data-tab="account" onclick="showTab('account')" data-i="nav_account">Sign Up / My Profile</button>
+  <button data-tab="messages" onclick="showTab('messages')" data-i="nav_messages">Messages</button>
+  <button data-tab="staff" onclick="showTab('staff')" data-i="nav_staff">Staff Desk</button>
+</nav>
+
+<main>
+  <!-- HOME -->
+  <section id="tab-home" class="active">
+    <div id="announce-wrap"></div>
+    <div id="closure-wrap"></div>
+    <div class="card">
+      <h2 data-i="hours_title">Opening Hours</h2>
+      <table id="hours-table"></table>
+      <p class="muted" data-i="hours_note">We are closed on some Government Holidays celebrating Khmer culture and traditions.</p>
+    </div>
+    <div class="card">
+      <h2 data-i="services_title">Services</h2>
+      <div id="services-list"></div>
+      <p class="muted"><span data-i="payments">Payments</span>: <span id="payments-text"></span></p>
+    </div>
+    <div class="card">
+      <h2 data-i="team_title">Our Team</h2>
+      <div id="team-list"></div>
+    </div>
+    <div class="card">
+      <h2 data-i="visit_title">Visit Us</h2>
+      <p id="address-text"></p>
+      <div class="contactrow">
+        <a id="c-call" href="#" data-i="btn_call">📞 Call</a>
+        <a id="c-sms" href="#" data-i="btn_text">💬 Text us</a>
+        <a id="c-tg" href="#" target="_blank" rel="noopener" data-i="btn_telegram">✈️ Telegram</a>
+        <a id="c-mail" href="#" data-i="btn_email">✉️ Email us</a>
+        <a id="c-fb" href="#" target="_blank" rel="noopener">Facebook</a>
+        <a id="c-tt" href="#" target="_blank" rel="noopener">TikTok <span id="tiktok-handle"></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACCOUNT -->
+  <section id="tab-account">
+    <div class="card" id="signup-card">
+      <h2 data-i="signup_title">Customer Sign Up</h2>
+      <p class="muted" data-i="signup_intro">Sign up once with your name, phone and email. You will receive your personal JK customer ID, and then you can book appointments.</p>
+      <label data-i="f_name">Name</label><input id="su-name" autocomplete="name">
+      <label data-i="f_phone">Phone number</label><input id="su-phone" autocomplete="tel">
+      <label data-i="f_email">Email address</label><input id="su-email" type="email" autocomplete="email">
+      <div class="privacy" data-i="privacy">Your privacy: JK Nail Studio will protect your personal information in accordance with the laws of the Kingdom of Cambodia. We use your information only for your appointments and to communicate with you about the studio. We never sell your information. You may ask us at any time to correct or delete your information.</div>
+      <button class="btn" onclick="doSignup()" data-i="btn_signup">Sign Up</button>
+      <div id="signup-result"></div>
+      <h3 data-i="lookup_title">Already signed up? Find your profile</h3>
+      <label data-i="f_lookup">JK customer ID or phone number</label><input id="lk-q">
+      <button class="btn ghost" onclick="doLookup()" data-i="btn_lookup">Find my profile</button>
+      <div id="lookup-result"></div>
+    </div>
+    <div class="card" id="profile-card" style="display:none">
+      <h2 data-i="profile_title">My Profile</h2>
+      <div class="jkid" id="pf-jkid"></div>
+      <p><b id="pf-name"></b><br><span id="pf-phone"></span><br><span id="pf-email"></span></p>
+      <button class="btn ghost small" onclick="signOut()" data-i="btn_signout">Sign out on this device</button>
+      <h3 data-i="my_appts">My Appointments</h3>
+      <div id="pf-appointments"></div>
+    </div>
+  </section>
+
+  <!-- BOOK -->
+  <section id="tab-book">
+    <div class="card" id="book-locked">
+      <h2 data-i="book_title">Appointment Book</h2>
+      <p data-i="book_locked">The Appointment Book is for signed-up customers. Please sign up first (or find your profile), then you can book.</p>
+      <button class="btn" onclick="showTab('account')" data-i="btn_gosignup">Go to Sign Up</button>
+    </div>
+    <div class="card" id="book-form" style="display:none">
+      <h2 data-i="book_title2">Book an Appointment</h2>
+      <p class="muted"><span data-i="booking_as">Booking as</span>: <b id="bk-who"></b></p>
+      <label data-i="f_service">Service</label><select id="bk-service"></select>
+      <label data-i="f_staffpref">Preferred staff</label><select id="bk-staff"></select>
+      <div class="row2">
+        <div><label data-i="f_date">Date</label><input id="bk-date" type="date"></div>
+        <div><label data-i="f_time">Time</label><input id="bk-time" type="time" min="09:00" max="19:00"></div>
+      </div>
+      <label data-i="f_notes">Notes (optional)</label><textarea id="bk-notes"></textarea>
+      <button class="btn" onclick="doBook()" data-i="btn_book">Book Appointment</button>
+      <div id="book-result"></div>
+    </div>
+  </section>
+
+  <!-- MESSAGES -->
+  <section id="tab-messages">
+    <div class="card">
+      <h2 data-i="msg_title">Messages</h2>
+      <div id="msg-locked"><p data-i="msg_locked">Sign up first, then you can message the studio here.</p>
+      <button class="btn" onclick="showTab('account')" data-i="btn_gosignup2">Go to Sign Up</button></div>
+      <div id="msg-area" style="display:none">
+        <div id="thread-box"></div>
+        <label data-i="f_message">Your message</label><textarea id="msg-text"></textarea>
+        <button class="btn" onclick="doSendMessage()" data-i="btn_send">Send Message</button>
+        <div id="msg-result"></div>
+      </div>
+      <div class="contactrow">
+        <a id="m-call" href="#" data-i="btn_call2">📞 Call</a>
+        <a id="m-sms" href="#" data-i="btn_text2">💬 Text us</a>
+        <a id="m-tg" href="#" target="_blank" rel="noopener" data-i="btn_telegram2">✈️ Telegram</a>
+        <a id="m-mail" href="#" data-i="btn_email2">✉️ Email us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAFF -->
+  <section id="tab-staff">
+    <div class="card">
+      <h2 data-i="staff_title">Staff Desk</h2>
+      <p class="muted" data-i="staff_note">Test version: the staff desk has no password yet. Do not share this page publicly until a password is added.</p>
+      <nav style="position:static;border:none;padding:0 0 8px">
+        <button data-stab="appts" class="active" onclick="showStaffTab('appts')" data-i="s_appts">Appointments</button>
+        <button data-stab="msgs" onclick="showStaffTab('msgs')" data-i="s_msgs">Messages</button>
+        <button data-stab="hours" onclick="showStaffTab('hours')" data-i="s_hours">Hours &amp; News</button>
+        <button data-stab="svcs" onclick="showStaffTab('svcs')" data-i="s_svcs">Services</button>
+        <button data-stab="custs" onclick="showStaffTab('custs')" data-i="s_custs">Customers</button>
+      </nav>
+
+      <div id="stab-appts"><div id="staff-appts"></div></div>
+
+      <div id="stab-msgs" style="display:none"><div id="staff-threads"></div></div>
+
+      <div id="stab-hours" style="display:none">
+        <h3 data-i="s_hours">Hours &amp; News</h3>
+        <div id="hours-editor"></div>
+        <h3 data-i="closures_title">Holiday closures</h3>
+        <div id="closures-editor"></div>
+        <div class="row2">
+          <div><label data-i="f_date2">Date</label><input id="cl-date" type="date"></div>
+          <div><label data-i="f_reason">Reason</label><input id="cl-reason"></div>
+        </div>
+        <button class="btn ghost small" onclick="addClosure()" data-i="btn_addclosure">Add closure</button>
+        <h3 data-i="announce_title">Announcement (shown to customers)</h3>
+        <textarea id="ann-text"></textarea>
+        <button class="btn" onclick="saveHours()" data-i="btn_savehours">Save hours &amp; news</button>
+        <div id="hours-result"></div>
+      </div>
+
+      <div id="stab-svcs" style="display:none">
+        <h3 data-i="s_svcs2">Services</h3>
+        <div id="services-editor"></div>
+        <button class="btn ghost small" onclick="addServiceRow()" data-i="btn_addsvc">Add service</button>
+        <button class="btn" onclick="saveServices()" data-i="btn_savesvc">Save services</button>
+        <div id="svcs-result"></div>
+      </div>
+
+      <div id="stab-custs" style="display:none">
+        <label data-i="f_lookup2">JK customer ID or phone number</label>
+        <div class="row2"><input id="cust-q"><button class="btn ghost" style="margin-top:0" onclick="loadCustomers()" data-i="btn_search">Search</button></div>
+        <div id="staff-customers" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>JK Nail Studio — <span data-i="tagline2">By Leak</span> · <span id="ft-address"></span></div>
+  <div style="margin-top:6px" data-i="privacy2">Your privacy: JK Nail Studio will protect your personal information in accordance with the laws of the Kingdom of Cambodia. We use your information only for your appointments and to communicate with you about the studio. We never sell your information. You may ask us at any time to correct or delete your information.</div>
+</footer>
+
+<script>
+/* ============ i18n ============ */
+const I = {
+en:{tagline:'By Leak',tagline2:'By Leak',indulge:'Indulge Your Nails',city:'Siem Reap, Cambodia',
+nav_home:'Home',nav_book:'Appointment Book',nav_account:'Sign Up / My Profile',nav_messages:'Messages',nav_staff:'Staff Desk',
+hours_title:'Opening Hours',hours_note:'We are closed on some Government Holidays celebrating Khmer culture and traditions.',
+services_title:'Services',payments:'Payments',team_title:'Our Team',visit_title:'Visit Us',
+btn_call:'📞 Call',btn_text:'💬 Text us',btn_telegram:'✈️ Telegram',btn_email:'✉️ Email us',btn_call2:'📞 Call',btn_text2:'💬 Text us',btn_telegram2:'✈️ Telegram',btn_email2:'✉️ Email us',
+signup_title:'Customer Sign Up',signup_intro:'Sign up once with your name, phone and email. You will receive your personal JK customer ID, and then you can book appointments.',
+f_name:'Name',f_phone:'Phone number',f_email:'Email address',btn_signup:'Sign Up',
+privacy:'Your privacy: JK Nail Studio will protect your personal information in accordance with the laws of the Kingdom of Cambodia. We use your information only for your appointments and to communicate with you about the studio. We never sell your information. You may ask us at any time to correct or delete your information.',
+privacy2:'Your privacy: JK Nail Studio will protect your personal information in accordance with the laws of the Kingdom of Cambodia. We use your information only for your appointments and to communicate with you about the studio. We never sell your information. You may ask us at any time to correct or delete your information.',
+lookup_title:'Already signed up? Find your profile',f_lookup:'JK customer ID or phone number',btn_lookup:'Find my profile',
+profile_title:'My Profile',btn_signout:'Sign out on this device',my_appts:'My Appointments',
+book_title:'Appointment Book',book_locked:'The Appointment Book is for signed-up customers. Please sign up first (or find your profile), then you can book.',btn_gosignup:'Go to Sign Up',btn_gosignup2:'Go to Sign Up',
+book_title2:'Book an Appointment',booking_as:'Booking as',f_service:'Service',f_staffpref:'Preferred staff',f_date:'Date',f_date2:'Date',f_time:'Time',f_notes:'Notes (optional)',btn_book:'Book Appointment',
+msg_title:'Messages',msg_locked:'Sign up first, then you can message the studio here.',f_message:'Your message',btn_send:'Send Message',
+staff_title:'Staff Desk',staff_note:'Test version: the staff desk has no password yet. Do not share this page publicly until a password is added.',
+s_appts:'Appointments',s_msgs:'Messages',s_hours:'Hours & News',s_svcs:'Services',s_custs:'Customers',s_svcs2:'Services',
+closures_title:'Holiday closures',f_reason:'Reason',btn_addclosure:'Add closure',announce_title:'Announcement (shown to customers)',btn_savehours:'Save hours & news',
+btn_addsvc:'Add service',btn_savesvc:'Save services',f_lookup2:'JK customer ID or phone number',btn_search:'Search',
+days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],today:'Today',closed:'Closed',
+nopref:'No preference',welcome_back:'Welcome back! This phone number is already signed up.',your_id:'Your JK customer ID',
+booked_ok:'Appointment received! The studio will confirm it.',sent_ok:'Message sent.',saved_ok:'Saved. Customers now see the update.',
+not_found:'No customer found with that ID or phone number.',reply_ph:'Reply…',btn_reply:'Reply',
+confirm:'Confirm',done:'Done',cancel:'Cancel',remove:'Remove',no_appts:'No appointments yet.',no_threads:'No messages yet.',no_custs:'No customers yet.',
+announce_default:'',price_free:'Price on request',from_studio:'JK Nail Studio',you:'You'},
+km:{tagline:'ដោយ Leak',tagline2:'ដោយ Leak',indulge:'បំពេញความសวยសម្រាប់ក្រចករបស់អ្នក',city:'សៀមរាប, កម្ពុជា',
+nav_home:'ទំព័រដើម',nav_book:'កក់ណាត់',nav_account:'ចុះឈ្មោះ / ប្រវត្តិរបស់ខ្ញុំ',nav_messages:'សារ',nav_staff:'ផ្នែកបុគ្គលិក',
+hours_title:'ម៉ោងបើក',hours_note:'យើងបិទនៅថ្ងៃឈប់សម្រាករដ្ឋាភិបាលមួយចំនួន ដើម្បីអបអរវប្បធម៌ និងប្រពៃណីខ្មែរ។',
+services_title:'សេវាកម្ម',payments:'ការទូទាត់',team_title:'ក្រុមការងាររបស់យើង',visit_title:'មកលេងយើង',
+btn_call:'📞 ហៅទូរស័ព្ទ',btn_text:'💬 ផ្ញើសារ',btn_telegram:'✈️ Telegram',btn_email:'✉️ អ៊ីមែល',btn_call2:'📞 ហៅទូរស័ព្ទ',btn_text2:'💬 ផ្ញើសារ',btn_telegram2:'✈️ Telegram',btn_email2:'✉️ អ៊ីមែល',
+signup_title:'ចុះឈ្មោះអតិថិជន',signup_intro:'ចុះឈ្មោះតែម្ដងដោយប្រើឈ្មោះ លេខទូរស័ព្ទ និងអ៊ីមែល។ អ្នកនឹងទទួលបានលេខអតិថិជន JK ផ្ទាល់ខ្លួន ហើយអាចកក់ណាត់បាន។',
+f_name:'ឈ្មោះ',f_phone:'លេខទូរស័ព្ទ',f_email:'អាសយដ្ឋានអ៊ីមែល',btn_signup:'ចុះឈ្មោះ',
+privacy:'ឯកជនភាពរបស់អ្នក៖ JK Nail Studio នឹងការពារព័ត៌មានផ្ទាល់ខ្លួនរបស់អ្នក ស្របតាមច្បាប់នៃព្រះរាជាណាចក្រកម្ពុជា។ យើងប្រើព័ត៌មានរបស់អ្នកសម្រាប់តែការណាត់ និងការទាក់ទងជាមួយអ្នកអំពីហាងប៉ុណ្ណោះ។ យើងមិនលក់ព័ត៌មានរបស់អ្នកឡើយ។ អ្នកអាចសុំឱ្យយើងកែតម្រូវ ឬលុបព័ត៌មានរបស់អ្នកបានគ្រប់ពេល។',
+privacy2:'ឯកជនភាពរបស់អ្នក៖ JK Nail Studio នឹងការពារព័ត៌មានផ្ទាល់ខ្លួនរបស់អ្នក ស្របតាមច្បាប់នៃព្រះរាជាណាចក្រកម្ពុជា។ យើងប្រើព័ត៌មានរបស់អ្នកសម្រាប់តែការណាត់ និងការទាក់ទងជាមួយអ្នកអំពីហាងប៉ុណ្ណោះ។ យើងមិនលក់ព័ត៌មានរបស់អ្នកឡើយ។ អ្នកអាចសុំឱ្យយើងកែតម្រូវ ឬលុបព័ត៌មានរបស់អ្នកបានគ្រប់ពេល។',
+lookup_title:'បានចុះឈ្មោះហើយ? ស្វែងរកប្រវត្តិរបស់អ្នក',f_lookup:'លេខអតិថិជន JK ឬលេខទូរស័ព្ទ',btn_lookup:'ស្វែងរកប្រវត្តិរបស់ខ្ញុំ',
+profile_title:'ប្រវត្តិរបស់ខ្ញុំ',btn_signout:'ចាកចេញនៅលើឧបករណ៍នេះ',my_appts:'ការណាត់របស់ខ្ញុំ',
+book_title:'កក់ណាត់',book_locked:'ផ្នែកកក់ណាត់សម្រាប់តែអតិថិជនដែលបានចុះឈ្មោះ។ សូមចុះឈ្មោះជាមុន (ឬស្វែងរកប្រវត្តិរបស់អ្នក) រួចអ្នកអាចកក់បាន។',btn_gosignup:'ទៅចុះឈ្មោះ',btn_gosignup2:'ទៅចុះឈ្មោះ',
+book_title2:'កក់ការណាត់',booking_as:'កក់ក្នុងនាម',f_service:'សេវាកម្ម',f_staffpref:'បុគ្គលិកដែលចង់បាន',f_date:'ថ្ងៃ',f_date2:'ថ្ងៃ',f_time:'ម៉ោង',f_notes:'កំណត់ចំណាំ (បើមាន)',btn_book:'កក់ណាត់',
+msg_title:'សារ',msg_locked:'សូមចុះឈ្មោះជាមុន រួចអ្នកអាចផ្ញើសារមកហាងនៅទីនេះ។',f_message:'សាររបស់អ្នក',btn_send:'ផ្ញើសារ',
+staff_title:'ផ្នែកបុគ្គលិក',staff_note:'កំណែសាកល្បង៖ ផ្នែកបុគ្គលិកមិនទាន់មានពាក្យសម្ងាត់ទេ។ សូមកុំចែករំលែកទំព័រនេះជាសាធារណៈ រហូតដល់មានពាក្យសម្ងាត់។',
+s_appts:'ការណាត់',s_msgs:'សារ',s_hours:'ម៉ោង និងព័ត៌មាន',s_svcs:'សេវាកម្ម',s_custs:'អតិថិជន',s_svcs2:'សេវាកម្ម',
+closures_title:'ថ្ងៃបិទឈប់សម្រាក',f_reason:'មូលហេតុ',btn_addclosure:'បន្ថែមថ្ងៃបិទ',announce_title:'សេចក្ដីជូនដំណឹង (បង្ហាញដល់អតិថិជន)',btn_savehours:'រក្សាទុកម៉ោង និងព័ត៌មាន',
+btn_addsvc:'បន្ថែមសេវាកម្ម',btn_savesvc:'រក្សាទុកសេវាកម្ម',f_lookup2:'លេខអតិថិជន JK ឬលេខទូរស័ព្ទ',btn_search:'ស្វែងរក',
+days:['អាទិត្យ','ចន្ទ','អង្គារ','ពុធ','ព្រហស្បតិ៍','សុក្រ','សៅរ៍'],today:'ថ្ងៃនេះ',closed:'បិទ',
+nopref:'មិនរើស',welcome_back:'សូមស្វាគមន៍វិញ! លេខទូរស័ព្ទនេះបានចុះឈ្មោះរួចហើយ។',your_id:'លេខអតិថិជន JK របស់អ្នក',
+booked_ok:'បានទទួលការណាត់! ហាងនឹងបញ្ជាក់ជូន។',sent_ok:'បានផ្ញើសារ។',saved_ok:'បានរក្សាទុក។ អតិថិជនឃើញការផ្លាស់ប្ដូរឥឡូវនេះ។',
+not_found:'រកមិនឃើញអតិថិជនដែលមានលេខ ឬលេខទូរស័ព្ទនេះទេ។',reply_ph:'ឆ្លើយ…',btn_reply:'ឆ្លើយ',
+confirm:'បញ្ជាក់',done:'រួចរាល់',cancel:'បោះបង់',remove:'លុប',no_appts:'មិនទាន់មានការណាត់ទេ។',no_threads:'មិនទាន់មានសារទេ។',no_custs:'មិនទាន់មានអតិថិជនទេ។',
+announce_default:'',price_free:'សូមសួរតម្លៃនៅហាង',from_studio:'JK Nail Studio',you:'អ្នក'}
+};
+let lang = localStorage.getItem('jk-lang') || 'en';
+let shop = null;
+let me = null; // {customer, appointments, thread}
+try { const saved = localStorage.getItem('jk-me'); if (saved) me = JSON.parse(saved); } catch(e){}
+
+function t(k){ return (I[lang] && I[lang][k]) || I.en[k] || k; }
+function setLang(l){ lang = l; localStorage.setItem('jk-lang', l);
+  document.getElementById('btn-en').classList.toggle('active', l==='en');
+  document.getElementById('btn-km').classList.toggle('active', l==='km');
+  document.querySelectorAll('[data-i]').forEach(el=>{ el.textContent = t(el.getAttribute('data-i')); });
+  renderAll();
+}
+function fmtTime(hhmm){ if(lang!=='en') return hhmm; const [h,m]=hhmm.split(':').map(Number); const ap=h>=12?'PM':'AM'; const h12=h%12||12; return h12+':'+String(m).padStart(2,'0')+' '+ap; }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* ============ Tabs ============ */
+function showTab(name){
+  document.querySelectorAll('#mainnav button').forEach(b=>b.classList.toggle('active', b.dataset.tab===name));
+  document.querySelectorAll('main > section').forEach(s=>s.classList.toggle('active', s.id==='tab-'+name));
+  if(name==='staff') loadStaff();
+  renderAll();
+}
+function showStaffTab(name){
+  document.querySelectorAll('[data-stab]').forEach(b=>b.classList.toggle('active', b.dataset.stab===name));
+  ['appts','msgs','hours','svcs','custs'].forEach(k=>{ document.getElementById('stab-'+k).style.display = k===name?'block':'none'; });
+  loadStaff();
+}
+
+/* ============ Data ============ */
+async function api(path, method, body){
+  const r = await fetch(path, { method: method||'GET', headers:{'Content-Type':'application/json'}, body: body?JSON.stringify(body):undefined });
+  const j = await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(j.error || ('HTTP '+r.status));
+  return j;
+}
+async function loadShop(){ shop = await api('/api/shop'); renderAll(); }
+
+function renderAll(){
+  if(!shop) return;
+  const s = shop.settings;
+  // announcement + closures
+  document.getElementById('announce-wrap').innerHTML = s.announcement ? '<div class="announce">📣 '+esc(s.announcement)+'</div>' : '';
+  document.getElementById('closure-wrap').innerHTML = shop.closures.map(c=>'<div class="closure">🚪 <b>'+esc(c.date)+'</b> — '+esc(c.reason||t('closed'))+'</div>').join('');
+  // hours table
+  const today = new Date().getDay();
+  const order = [1,2,3,4,5,6,0];
+  document.getElementById('hours-table').innerHTML = order.map(d=>{
+    const h = shop.hours.find(x=>x.day===d) || {open:'09:00',close:'19:00',closed:false};
+    const days = I[lang].days;
+    return '<tr class="'+(d===today?'today':'')+'"><td>'+days[d]+(d===today?' · '+t('today'):'')+'</td><td>'+(h.closed? t('closed') : fmtTime(h.open)+' – '+fmtTime(h.close))+'</td></tr>';
+  }).join('');
+  // services
+  document.getElementById('services-list').innerHTML = shop.services.map(sv=>
+    '<div class="svc"><span>'+esc(lang==='km'&&sv.nameKm?sv.nameKm:sv.nameEn)+'</span><span class="price">'+(sv.price?esc(sv.price):t('price_free'))+'</span></div>').join('');
+  document.getElementById('payments-text').textContent = s.payments;
+  // team
+  document.getElementById('team-list').innerHTML = shop.staff.map(m=>
+    '<div class="svc"><span>'+esc(m.name)+'</span><span class="muted">'+esc(lang==='km'?m.roleKm:m.roleEn)+'</span></div>').join('');
+  // contact links
+  const tel = 'tel:'+s.phoneHref, sms='sms:'+s.phoneHref, mail='mailto:'+s.email;
+  ['c-call','m-call'].forEach(id=>document.getElementById(id).href=tel);
+  ['c-sms','m-sms'].forEach(id=>document.getElementById(id).href=sms);
+  ['c-tg','m-tg'].forEach(id=>document.getElementById(id).href=s.telegramUrl);
+  ['c-mail','m-mail'].forEach(id=>document.getElementById(id).href=mail);
+  document.getElementById('c-fb').href = s.facebook;
+  document.getElementById('c-tt').href = s.tiktokUrl;
+  document.getElementById('tiktok-handle').textContent = s.tiktok;
+  document.getElementById('address-text').textContent = s.address + ' · ' + s.phone + ' · ' + s.email;
+  document.getElementById('ft-address').textContent = s.address;
+  renderAccount(); renderBook(); renderThread();
+  renderHoursEditor(); renderServicesEditor();
+}
+
+function staffName(key){ const m = (shop&&shop.staff||[]).find(x=>x.key===key); return m?m.name:t('nopref'); }
+
+function renderAccount(){
+  const has = !!(me && me.customer);
+  document.getElementById('profile-card').style.display = has?'block':'none';
+  if(has){
+    document.getElementById('pf-jkid').textContent = me.customer.jkid;
+    document.getElementById('pf-name').textContent = me.customer.name;
+    document.getElementById('pf-phone').textContent = me.customer.phone;
+    document.getElementById('pf-email').textContent = me.customer.email;
+    document.getElementById('pf-appointments').innerHTML = (me.appointments&&me.appointments.length)
+      ? me.appointments.map(a=>'<div class="svc"><span>'+esc(a.date)+' '+esc(a.time)+' · '+esc(a.serviceName)+' · '+esc(staffName(a.staffPref))+'</span><span class="status '+a.status+'">'+a.status+'</span></div>').join('')
+      : '<p class="muted">'+t('no_appts')+'</p>';
+  }
+}
+function renderBook(){
+  const has = !!(me && me.customer);
+  document.getElementById('book-locked').style.display = has?'none':'block';
+  document.getElementById('book-form').style.display = has?'block':'none';
+  if(has && shop){
+    document.getElementById('bk-who').textContent = me.customer.name+' · '+me.customer.jkid;
+    document.getElementById('bk-service').innerHTML = shop.services.map(sv=>'<option value="'+sv.id+'">'+esc(lang==='km'&&sv.nameKm?sv.nameKm:sv.nameEn)+'</option>').join('');
+    document.getElementById('bk-staff').innerHTML = ['none'].concat(shop.staff.map(m=>m.key)).map(k=>'<option value="'+k+'">'+(k==='none'?t('nopref'):staffName(k))+'</option>').join('');
+  }
+}
+function renderThread(){
+  const has = !!(me && me.customer);
+  document.getElementById('msg-locked').style.display = has?'none':'block';
+  document.getElementById('msg-area').style.display = has?'block':'none';
+  if(has){
+    const msgs = (me.thread&&me.thread.messages)||[];
+    document.getElementById('thread-box').innerHTML = msgs.length
+      ? msgs.map(m=>'<div class="msg '+m.from+'"><b>'+(m.from==='staff'?t('from_studio'):t('you'))+':</b> '+esc(m.text)+'</div>').join('')
+      : '<p class="muted">'+t('no_threads')+'</p>';
+  }
+}
+
+/* ============ Customer actions ============ */
+async function doSignup(){
+  const out = document.getElementById('signup-result');
+  try{
+    const r = await api('/api/signup','POST',{ name:document.getElementById('su-name').value, phone:document.getElementById('su-phone').value, email:document.getElementById('su-email').value });
+    me = r; localStorage.setItem('jk-me', JSON.stringify(me));
+    out.innerHTML = '<div class="ok">'+(r.existing?esc(t('welcome_back'))+'<br>':'')+esc(t('your_id'))+': <b>'+esc(r.customer.jkid)+'</b></div>';
+    renderAll();
+  }catch(e){ out.innerHTML = '<div class="err">'+esc(e.message)+'</div>'; }
+}
+async function doLookup(){
+  const out = document.getElementById('lookup-result');
+  const q = document.getElementById('lk-q').value.trim();
+  try{
+    const param = q.toUpperCase().startsWith('JKNS') ? 'jkid='+encodeURIComponent(q) : 'phone='+encodeURIComponent(q);
+    me = await api('/api/customer?'+param);
+    localStorage.setItem('jk-me', JSON.stringify(me));
+    out.innerHTML = '<div class="ok">'+esc(t('your_id'))+': <b>'+esc(me.customer.jkid)+'</b></div>';
+    renderAll();
+  }catch(e){ out.innerHTML = '<div class="err">'+esc(t('not_found'))+'</div>'; }
+}
+function signOut(){ me=null; localStorage.removeItem('jk-me'); renderAll(); }
+async function refreshMe(){
+  if(me&&me.customer){ try{ me = await api('/api/customer?jkid='+encodeURIComponent(me.customer.jkid)); localStorage.setItem('jk-me', JSON.stringify(me)); }catch(e){} }
+}
+async function doBook(){
+  const out = document.getElementById('book-result');
+  try{
+    await api('/api/appointments','POST',{ jkid:me.customer.jkid, serviceId:document.getElementById('bk-service').value, staffPref:document.getElementById('bk-staff').value, date:document.getElementById('bk-date').value, time:document.getElementById('bk-time').value, notes:document.getElementById('bk-notes').value });
+    out.innerHTML = '<div class="ok">'+esc(t('booked_ok'))+'</div>';
+    await refreshMe(); renderAll();
+  }catch(e){ out.innerHTML = '<div class="err">'+esc(e.message)+'</div>'; }
+}
+async function doSendMessage(){
+  const out = document.getElementById('msg-result');
+  try{
+    const th = await api('/api/messages','POST',{ jkid:me.customer.jkid, text:document.getElementById('msg-text').value });
+    me.thread = th; localStorage.setItem('jk-me', JSON.stringify(me));
+    document.getElementById('msg-text').value='';
+    out.innerHTML = '<div class="ok">'+esc(t('sent_ok'))+'</div>';
+    renderThread();
+  }catch(e){ out.innerHTML = '<div class="err">'+esc(e.message)+'</div>'; }
+}
+
+/* ============ Staff actions ============ */
+async function loadStaff(){
+  if(!shop) return;
+  try{
+    const appts = await api('/api/staff/appointments');
+    document.getElementById('staff-appts').innerHTML = appts.length ? appts.map(a=>
+      '<div class="card" style="margin-bottom:8px"><b>'+esc(a.date)+' '+esc(a.time)+'</b> · '+esc(a.serviceName)+' · '+esc(staffName(a.staffPref))+'<br>'+
+      esc(a.customerName||'')+' · '+esc(a.jkid)+(a.notes?' · '+esc(a.notes):'')+' <span class="status '+a.status+'">'+a.status+'</span><br>'+
+      '<button class="btn small gold" onclick="setStatus(\''+a.id+'\',\'confirmed\')">'+esc(t('confirm'))+'</button>'+
+      '<button class="btn small" onclick="setStatus(\''+a.id+'\',\'done\')">'+esc(t('done'))+'</button>'+
+      '<button class="btn small ghost" onclick="setStatus(\''+a.id+'\',\'cancelled\')">'+esc(t('cancel'))+'</button></div>').join('')
+      : '<p class="muted">'+t('no_appts')+'</p>';
+    const threads = await api('/api/staff/threads');
+    document.getElementById('staff-threads').innerHTML = threads.length ? threads.map(th=>
+      '<div class="card" style="margin-bottom:8px"><b>'+esc(th.customerName||'')+'</b> · '+esc(th.jkid)+' · '+esc(th.phone||'')+
+      th.messages.map(m=>'<div class="msg '+m.from+'"><b>'+(m.from==='staff'?t('from_studio'):esc(th.customerName||''))+':</b> '+esc(m.text)+'</div>').join('')+
+      '<div class="row2"><input id="rp-'+th.id+'" placeholder="'+esc(t('reply_ph'))+'"><button class="btn small" style="margin-top:0" onclick="doReply(\''+th.id+'\')">'+esc(t('btn_reply'))+'</button></div></div>').join('')
+      : '<p class="muted">'+t('no_threads')+'</p>';
+    await loadCustomers();
+  }catch(e){ /* staff endpoints unavailable */ }
+}
+async function setStatus(id, status){ await api('/api/staff/appointments/'+id+'/status','POST',{status}); loadStaff(); }
+async function doReply(threadId){
+  const inp = document.getElementById('rp-'+threadId);
+  if(!inp.value.trim()) return;
+  await api('/api/staff/reply','POST',{ threadId, text: inp.value });
+  loadStaff();
+}
+async function loadCustomers(){
+  const qEl = document.getElementById('cust-q');
+  const q = qEl ? qEl.value.trim() : '';
+  const list = await api('/api/staff/customers'+(q?'?q='+encodeURIComponent(q):''));
+  document.getElementById('staff-customers').innerHTML = list.length ? list.map(c=>
+    '<div class="svc"><span><b>'+esc(c.name)+'</b><br><span class="muted">'+esc(c.phone)+' · '+esc(c.email)+'</span></span><span class="price">'+esc(c.jkid)+'</span></div>').join('')
+    : '<p class="muted">'+t('no_custs')+'</p>';
+}
+function renderHoursEditor(){
+  const wrap = document.getElementById('hours-editor');
+  if(!wrap || !shop) return;
+  const days = I.en.days;
+  wrap.innerHTML = shop.hours.slice().sort((a,b)=>a.day-b.day).map(h=>
+    '<div class="row2" style="align-items:end"><div><label>'+days[h.day]+'</label><input type="time" id="he-open-'+h.day+'" value="'+h.open+'"></div>'+
+    '<div><label>–</label><input type="time" id="he-close-'+h.day+'" value="'+h.close+'"></div></div>'+
+    '<label style="margin-top:2px"><input type="checkbox" id="he-closed-'+h.day+'" style="width:auto" '+(h.closed?'checked':'')+'> '+t('closed')+'</label>').join('');
+  document.getElementById('closures-editor').innerHTML = shop.closures.map((c,i)=>
+    '<div class="svc"><span><b>'+esc(c.date)+'</b> — '+esc(c.reason||'')+'</span><button class="btn small ghost" onclick="removeClosure('+i+')">'+esc(t('remove'))+'</button></div>').join('');
+  document.getElementById('ann-text').value = shop.settings.announcement || '';
+}
+let pendingClosures = null;
+function currentClosures(){ return pendingClosures || (shop ? shop.closures.slice() : []); }
+function addClosure(){
+  const d = document.getElementById('cl-date').value; if(!d) return;
+  pendingClosures = currentClosures(); pendingClosures.push({ date:d, reason:document.getElementById('cl-reason').value });
+  shop.closures = pendingClosures; renderHoursEditor();
+}
+function removeClosure(i){ pendingClosures = currentClosures(); pendingClosures.splice(i,1); shop.closures = pendingClosures; renderHoursEditor(); }
+async function saveHours(){
+  const hours = [];
+  for(let d=0; d<7; d++){
+    hours.push({ day:d, open:document.getElementById('he-open-'+d).value||'09:00', close:document.getElementById('he-close-'+d).value||'19:00', closed:document.getElementById('he-closed-'+d).checked });
+  }
+  shop = await api('/api/staff/hours','PUT',{ hours, closures: currentClosures(), announcement: document.getElementById('ann-text').value });
+  pendingClosures = null;
+  document.getElementById('hours-result').innerHTML = '<div class="ok">'+esc(t('saved_ok'))+'</div>';
+  renderAll();
+}
+function renderServicesEditor(){
+  const wrap = document.getElementById('services-editor');
+  if(!wrap || !shop) return;
+  wrap.innerHTML = shop.services.map((sv,i)=>
+    '<div class="row2"><div><label>EN</label><input id="se-en-'+i+'" value="'+esc(sv.nameEn)+'"></div>'+
+    '<div><label>KM</label><input id="se-km-'+i+'" value="'+esc(sv.nameKm||'')+'"></div></div>'+
+    '<label>Price</label><input id="se-price-'+i+'" value="'+esc(sv.price||'')+'" placeholder="$ / ៛"><input type="hidden" id="se-id-'+i+'" value="'+sv.id+'">').join('');
+}
+function addServiceRow(){
+  shop.services.push({ id:'', nameEn:'', nameKm:'', price:'' });
+  renderServicesEditor();
+}
+async function saveServices(){
+  const services = shop.services.map((sv,i)=>({ id:document.getElementById('se-id-'+i).value, nameEn:document.getElementById('se-en-'+i).value, nameKm:document.getElementById('se-km-'+i).value, price:document.getElementById('se-price-'+i).value }));
+  shop.services = await api('/api/staff/services','PUT',{ services });
+  document.getElementById('svcs-result').innerHTML = '<div class="ok">'+esc(t('saved_ok'))+'</div>';
+  renderAll();
+}
+
+/* ============ Init ============ */
+setLang(lang);
+loadShop().then(()=>refreshMe()).then(()=>renderAll());
+</script>
+</body>
+</html>

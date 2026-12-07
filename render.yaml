@@ -1,0 +1,13 @@
+# Render blueprint for the JK Nail Studio shop app (test deployment).
+# Free web service plan. NOTE: free services sleep after 15 minutes idle
+# and the free disk is ephemeral (data.json resets on restart/redeploy).
+services:
+  - type: web
+    name: jk-nail-studio-app
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production

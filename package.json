@@ -1,0 +1,1 @@
+{"description":"JK Nail Studio shop app — bilingual (English/Khmer) booking, messages, hours and staff desk. Standalone deployable copy for Render free tier testing.","engines":{"node":">=18"},"name":"jk-nail-studio-app","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0"}
