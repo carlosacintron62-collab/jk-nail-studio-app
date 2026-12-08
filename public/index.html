@@ -121,7 +121,7 @@
       <label data-i="f_name">Name</label><input id="su-name" autocomplete="name">
       <label data-i="f_phone">Phone number</label><input id="su-phone" autocomplete="tel">
       <label data-i="f_email">Email address</label><input id="su-email" type="email" autocomplete="email">
-      <div class="privacy" data-i="privacy">Your privacy: JK Nail Studio will protect your personal information in accordance with the laws of the Kingdom of Cambodia. We use your information only for your appointments and to communicate with you about the studio. We never sell your information. You may ask us at any time to correct or delete your information.</div>
+      <div class="privacy" data-i="privacy">Your privacy: JK Nail Studio will protect your personal information in accordance with the laws of the Kingdom of Cambodia. We use your information only for your appointments and to communicate with you about the studio. We never sell your information. You may ask us at any time to correct or delete your information. Your phone number and email are required so we can contact you about any changes to our services or your appointments.</div>
       <button class="btn" onclick="doSignup()" data-i="btn_signup">Sign Up</button>
       <div id="signup-result"></div>
       <h3 data-i="lookup_title">Already signed up? Find your profile</h3>
@@ -184,15 +184,24 @@
 
   <!-- STAFF -->
   <section id="tab-staff">
-    <div class="card">
+    <div class="card" id="staff-login-card">
       <h2 data-i="staff_title">Staff Desk</h2>
-      <p class="muted" data-i="staff_note">Test version: the staff desk has no password yet. Do not share this page publicly until a password is added.</p>
+      <p class="muted" data-i="staff_login_intro">Staff only. Please enter the staff password to open the desk.</p>
+      <label data-i="f_staffpw">Staff password</label><input id="staff-pw" type="password" autocomplete="current-password">
+      <button class="btn" onclick="doStaffLogin()" data-i="btn_login">Log in</button>
+      <div id="staff-login-result"></div>
+    </div>
+    <div class="card" id="staff-desk" style="display:none">
+      <h2 data-i="staff_title">Staff Desk</h2>
+      <p class="muted" data-i="staff_note">Staff only: this desk is protected by the staff password. Managers (Carlos, Leak and Kim Ly) can change the password and edit staff schedules in the Managers tab.</p>
+      <button class="btn ghost small" onclick="doStaffLogout()" data-i="btn_logout">Log out</button>
       <nav style="position:static;border:none;padding:0 0 8px">
         <button data-stab="appts" class="active" onclick="showStaffTab('appts')" data-i="s_appts">Appointments</button>
         <button data-stab="msgs" onclick="showStaffTab('msgs')" data-i="s_msgs">Messages</button>
         <button data-stab="hours" onclick="showStaffTab('hours')" data-i="s_hours">Hours &amp; News</button>
         <button data-stab="svcs" onclick="showStaffTab('svcs')" data-i="s_svcs">Services</button>
         <button data-stab="custs" onclick="showStaffTab('custs')" data-i="s_custs">Customers</button>
+        <button data-stab="mgr" onclick="showStaffTab('mgr')" data-i="s_mgr">Managers</button>
       </nav>
 
       <div id="stab-appts"><div id="staff-appts"></div></div>
@@ -228,13 +237,26 @@
         <div class="row2"><input id="cust-q"><button class="btn ghost" style="margin-top:0" onclick="loadCustomers()" data-i="btn_search">Search</button></div>
         <div id="staff-customers" style="margin-top:10px"></div>
       </div>
+
+      <div id="stab-mgr" style="display:none">
+        <h3 data-i="mgr_pw_title">Change staff password</h3>
+        <label data-i="f_curpw">Current password</label><input id="mgr-curpw" type="password" autocomplete="current-password">
+        <label data-i="f_newpw">New password</label><input id="mgr-newpw" type="password" autocomplete="new-password">
+        <button class="btn" onclick="doChangePassword()" data-i="btn_changepw">Change password</button>
+        <div id="mgr-pw-result"></div>
+        <h3 data-i="sched_title">Staff schedules &amp; days off</h3>
+        <p class="muted" data-i="sched_intro">Set each staff member's weekly working hours and days off. A date override can mark a day off, or give special hours for one date. Bookings are only accepted when the shop is open and the staff member is working.</p>
+        <div id="sched-editor"></div>
+        <button class="btn" onclick="saveSchedules()" data-i="btn_savesched">Save schedules</button>
+        <div id="sched-result"></div>
+      </div>
     </div>
   </section>
 </main>
 
 <footer>
   <div>JK Nail Studio — <span data-i="tagline2">By Leak</span> · <span id="ft-address"></span></div>
-  <div style="margin-top:6px" data-i="privacy2">Your privacy: JK Nail Studio will protect your personal information in accordance with the laws of the Kingdom of Cambodia. We use your information only for your appointments and to communicate with you about the studio. We never sell your information. You may ask us at any time to correct or delete your information.</div>
+  <div style="margin-top:6px" data-i="privacy2">Your privacy: JK Nail Studio will protect your personal information in accordance with the laws of the Kingdom of Cambodia. We use your information only for your appointments and to communicate with you about the studio. We never sell your information. You may ask us at any time to correct or delete your information. Your phone number and email are required so we can contact you about any changes to our services or your appointments.</div>
 </footer>
 
 <script>
@@ -247,14 +269,14 @@ services_title:'Services',payments:'Payments',team_title:'Our Team',visit_title:
 btn_call:'📞 Call',btn_text:'💬 Text us',btn_telegram:'✈️ Telegram',btn_email:'✉️ Email us',btn_call2:'📞 Call',btn_text2:'💬 Text us',btn_telegram2:'✈️ Telegram',btn_email2:'✉️ Email us',
 signup_title:'Customer Sign Up',signup_intro:'Sign up once with your name, phone and email. You will receive your personal JK customer ID, and then you can book appointments.',
 f_name:'Name',f_phone:'Phone number',f_email:'Email address',btn_signup:'Sign Up',
-privacy:'Your privacy: JK Nail Studio will protect your personal information in accordance with the laws of the Kingdom of Cambodia. We use your information only for your appointments and to communicate with you about the studio. We never sell your information. You may ask us at any time to correct or delete your information.',
-privacy2:'Your privacy: JK Nail Studio will protect your personal information in accordance with the laws of the Kingdom of Cambodia. We use your information only for your appointments and to communicate with you about the studio. We never sell your information. You may ask us at any time to correct or delete your information.',
+privacy:'Your privacy: JK Nail Studio will protect your personal information in accordance with the laws of the Kingdom of Cambodia. We use your information only for your appointments and to communicate with you about the studio. We never sell your information. You may ask us at any time to correct or delete your information. Your phone number and email are required so we can contact you about any changes to our services or your appointments.',
+privacy2:'Your privacy: JK Nail Studio will protect your personal information in accordance with the laws of the Kingdom of Cambodia. We use your information only for your appointments and to communicate with you about the studio. We never sell your information. You may ask us at any time to correct or delete your information. Your phone number and email are required so we can contact you about any changes to our services or your appointments.',
 lookup_title:'Already signed up? Find your profile',f_lookup:'JK customer ID or phone number',btn_lookup:'Find my profile',
 profile_title:'My Profile',btn_signout:'Sign out on this device',my_appts:'My Appointments',
 book_title:'Appointment Book',book_locked:'The Appointment Book is for signed-up customers. Please sign up first (or find your profile), then you can book.',btn_gosignup:'Go to Sign Up',btn_gosignup2:'Go to Sign Up',
 book_title2:'Book an Appointment',booking_as:'Booking as',f_service:'Service',f_staffpref:'Preferred staff',f_date:'Date',f_date2:'Date',f_time:'Time',f_notes:'Notes (optional)',btn_book:'Book Appointment',
 msg_title:'Messages',msg_locked:'Sign up first, then you can message the studio here.',f_message:'Your message',btn_send:'Send Message',
-staff_title:'Staff Desk',staff_note:'Test version: the staff desk has no password yet. Do not share this page publicly until a password is added.',
+staff_title:'Staff Desk',staff_note:'Staff only: this desk is protected by the staff password. Managers (Carlos, Leak and Kim Ly) can change the password and edit staff schedules in the Managers tab.',
 s_appts:'Appointments',s_msgs:'Messages',s_hours:'Hours & News',s_svcs:'Services',s_custs:'Customers',s_svcs2:'Services',
 closures_title:'Holiday closures',f_reason:'Reason',btn_addclosure:'Add closure',announce_title:'Announcement (shown to customers)',btn_savehours:'Save hours & news',
 btn_addsvc:'Add service',btn_savesvc:'Save services',f_lookup2:'JK customer ID or phone number',btn_search:'Search',
@@ -263,7 +285,15 @@ nopref:'No preference',welcome_back:'Welcome back! This phone number is already 
 booked_ok:'Appointment received! The studio will confirm it.',sent_ok:'Message sent.',saved_ok:'Saved. Customers now see the update.',
 not_found:'No customer found with that ID or phone number.',reply_ph:'Reply…',btn_reply:'Reply',
 confirm:'Confirm',done:'Done',cancel:'Cancel',remove:'Remove',no_appts:'No appointments yet.',no_threads:'No messages yet.',no_custs:'No customers yet.',
-announce_default:'',price_free:'Price on request',from_studio:'JK Nail Studio',you:'You'},
+announce_default:'',price_free:'Price on request',from_studio:'JK Nail Studio',you:'You',
+staff_login_intro:'Staff only. Please enter the staff password to open the desk.',f_staffpw:'Staff password',btn_login:'Log in',btn_logout:'Log out',wrong_pw:'Wrong password. Please try again.',
+s_mgr:'Managers',mgr_pw_title:'Change staff password',f_curpw:'Current password',f_newpw:'New password',btn_changepw:'Change password',pw_changed:'Password changed. Use the new password next time you log in.',pw_wrong_cur:'The current password is not correct.',
+sched_title:'Staff schedules & days off',sched_intro:'Set each staff member\u2019s weekly working hours and days off. A date override can mark a day off, or give special hours for one date. Bookings are only accepted when the shop is open and the staff member is working.',btn_savesched:'Save schedules',
+day_off:'Day off',special_hours:'Special hours for a date',override_date:'Date',btn_addoverride:'Add date',
+unavail_day:'{staff} is not available on that day.',unavail_time:'{staff} is not available at that time.',next_avail:'Next available',book_suggested:'Book this time instead',shop_closed_msg:'The studio is closed at that time. Please choose a time within our opening hours.',
+err_required:'Please fill in your name, phone number and email \u2014 all three are required.',err_phone:'Please enter a valid phone number (at least 7 digits).',err_email:'Please enter a valid email address.',
+minutes:'min',duration:'Duration (minutes)',
+months:['January','February','March','April','May','June','July','August','September','October','November','December']},
 km:{tagline:'ដោយ Leak',tagline2:'ដោយ Leak',indulge:'បំពេញความសวยសម្រាប់ក្រចករបស់អ្នក',city:'សៀមរាប, កម្ពុជា',
 nav_home:'ទំព័រដើម',nav_book:'កក់ណាត់',nav_account:'ចុះឈ្មោះ / ប្រវត្តិរបស់ខ្ញុំ',nav_messages:'សារ',nav_staff:'ផ្នែកបុគ្គលិក',
 hours_title:'ម៉ោងបើក',hours_note:'យើងបិទនៅថ្ងៃឈប់សម្រាករដ្ឋាភិបាលមួយចំនួន ដើម្បីអបអរវប្បធម៌ និងប្រពៃណីខ្មែរ។',
@@ -271,14 +301,14 @@ services_title:'សេវាកម្ម',payments:'ការទូទាត់'
 btn_call:'📞 ហៅទូរស័ព្ទ',btn_text:'💬 ផ្ញើសារ',btn_telegram:'✈️ Telegram',btn_email:'✉️ អ៊ីមែល',btn_call2:'📞 ហៅទូរស័ព្ទ',btn_text2:'💬 ផ្ញើសារ',btn_telegram2:'✈️ Telegram',btn_email2:'✉️ អ៊ីមែល',
 signup_title:'ចុះឈ្មោះអតិថិជន',signup_intro:'ចុះឈ្មោះតែម្ដងដោយប្រើឈ្មោះ លេខទូរស័ព្ទ និងអ៊ីមែល។ អ្នកនឹងទទួលបានលេខអតិថិជន JK ផ្ទាល់ខ្លួន ហើយអាចកក់ណាត់បាន។',
 f_name:'ឈ្មោះ',f_phone:'លេខទូរស័ព្ទ',f_email:'អាសយដ្ឋានអ៊ីមែល',btn_signup:'ចុះឈ្មោះ',
-privacy:'ឯកជនភាពរបស់អ្នក៖ JK Nail Studio នឹងការពារព័ត៌មានផ្ទាល់ខ្លួនរបស់អ្នក ស្របតាមច្បាប់នៃព្រះរាជាណាចក្រកម្ពុជា។ យើងប្រើព័ត៌មានរបស់អ្នកសម្រាប់តែការណាត់ និងការទាក់ទងជាមួយអ្នកអំពីហាងប៉ុណ្ណោះ។ យើងមិនលក់ព័ត៌មានរបស់អ្នកឡើយ។ អ្នកអាចសុំឱ្យយើងកែតម្រូវ ឬលុបព័ត៌មានរបស់អ្នកបានគ្រប់ពេល។',
-privacy2:'ឯកជនភាពរបស់អ្នក៖ JK Nail Studio នឹងការពារព័ត៌មានផ្ទាល់ខ្លួនរបស់អ្នក ស្របតាមច្បាប់នៃព្រះរាជាណាចក្រកម្ពុជា។ យើងប្រើព័ត៌មានរបស់អ្នកសម្រាប់តែការណាត់ និងការទាក់ទងជាមួយអ្នកអំពីហាងប៉ុណ្ណោះ។ យើងមិនលក់ព័ត៌មានរបស់អ្នកឡើយ។ អ្នកអាចសុំឱ្យយើងកែតម្រូវ ឬលុបព័ត៌មានរបស់អ្នកបានគ្រប់ពេល។',
+privacy:'ឯកជនភាពរបស់អ្នក៖ JK Nail Studio នឹងការពារព័ត៌មានផ្ទាល់ខ្លួនរបស់អ្នក ស្របតាមច្បាប់នៃព្រះរាជាណាចក្រកម្ពុជា។ យើងប្រើព័ត៌មានរបស់អ្នកសម្រាប់តែការណាត់ និងការទាក់ទងជាមួយអ្នកអំពីហាងប៉ុណ្ណោះ។ យើងមិនលក់ព័ត៌មានរបស់អ្នកឡើយ។ អ្នកអាចសុំឱ្យយើងកែតម្រូវ ឬលុបព័ត៌មានរបស់អ្នកបានគ្រប់ពេល។ លេខទូរស័ព្ទ និងអ៊ីមែលរបស់អ្នកត្រូវបានទាមទារ ដើម្បីឱ្យយើងអាចទាក់ទងអ្នកអំពីការផ្លាស់ប្ដូរសេវាកម្ម ឬការណាត់របស់អ្នក។',
+privacy2:'ឯកជនភាពរបស់អ្នក៖ JK Nail Studio នឹងការពារព័ត៌មានផ្ទាល់ខ្លួនរបស់អ្នក ស្របតាមច្បាប់នៃព្រះរាជាណាចក្រកម្ពុជា។ យើងប្រើព័ត៌មានរបស់អ្នកសម្រាប់តែការណាត់ និងការទាក់ទងជាមួយអ្នកអំពីហាងប៉ុណ្ណោះ។ យើងមិនលក់ព័ត៌មានរបស់អ្នកឡើយ។ អ្នកអាចសុំឱ្យយើងកែតម្រូវ ឬលុបព័ត៌មានរបស់អ្នកបានគ្រប់ពេល។ លេខទូរស័ព្ទ និងអ៊ីមែលរបស់អ្នកត្រូវបានទាមទារ ដើម្បីឱ្យយើងអាចទាក់ទងអ្នកអំពីការផ្លាស់ប្ដូរសេវាកម្ម ឬការណាត់របស់អ្នក។',
 lookup_title:'បានចុះឈ្មោះហើយ? ស្វែងរកប្រវត្តិរបស់អ្នក',f_lookup:'លេខអតិថិជន JK ឬលេខទូរស័ព្ទ',btn_lookup:'ស្វែងរកប្រវត្តិរបស់ខ្ញុំ',
 profile_title:'ប្រវត្តិរបស់ខ្ញុំ',btn_signout:'ចាកចេញនៅលើឧបករណ៍នេះ',my_appts:'ការណាត់របស់ខ្ញុំ',
 book_title:'កក់ណាត់',book_locked:'ផ្នែកកក់ណាត់សម្រាប់តែអតិថិជនដែលបានចុះឈ្មោះ។ សូមចុះឈ្មោះជាមុន (ឬស្វែងរកប្រវត្តិរបស់អ្នក) រួចអ្នកអាចកក់បាន។',btn_gosignup:'ទៅចុះឈ្មោះ',btn_gosignup2:'ទៅចុះឈ្មោះ',
 book_title2:'កក់ការណាត់',booking_as:'កក់ក្នុងនាម',f_service:'សេវាកម្ម',f_staffpref:'បុគ្គលិកដែលចង់បាន',f_date:'ថ្ងៃ',f_date2:'ថ្ងៃ',f_time:'ម៉ោង',f_notes:'កំណត់ចំណាំ (បើមាន)',btn_book:'កក់ណាត់',
 msg_title:'សារ',msg_locked:'សូមចុះឈ្មោះជាមុន រួចអ្នកអាចផ្ញើសារមកហាងនៅទីនេះ។',f_message:'សាររបស់អ្នក',btn_send:'ផ្ញើសារ',
-staff_title:'ផ្នែកបុគ្គលិក',staff_note:'កំណែសាកល្បង៖ ផ្នែកបុគ្គលិកមិនទាន់មានពាក្យសម្ងាត់ទេ។ សូមកុំចែករំលែកទំព័រនេះជាសាធារណៈ រហូតដល់មានពាក្យសម្ងាត់។',
+staff_title:'ផ្នែកបុគ្គលិក',staff_note:'សម្រាប់តែបុគ្គលិក៖ ផ្នែកនេះត្រូវបានការពារដោយពាក្យសម្ងាត់បុគ្គលិក។ អ្នកគ្រប់គ្រង (Carlos, Leak និង Kim Ly) អាចផ្លាស់ប្ដូរពាក្យសម្ងាត់ និងកែសម្រួលកាលវិភាគបុគ្គលិកនៅក្នុងផ្ទាំងអ្នកគ្រប់គ្រង។',
 s_appts:'ការណាត់',s_msgs:'សារ',s_hours:'ម៉ោង និងព័ត៌មាន',s_svcs:'សេវាកម្ម',s_custs:'អតិថិជន',s_svcs2:'សេវាកម្ម',
 closures_title:'ថ្ងៃបិទឈប់សម្រាក',f_reason:'មូលហេតុ',btn_addclosure:'បន្ថែមថ្ងៃបិទ',announce_title:'សេចក្ដីជូនដំណឹង (បង្ហាញដល់អតិថិជន)',btn_savehours:'រក្សាទុកម៉ោង និងព័ត៌មាន',
 btn_addsvc:'បន្ថែមសេវាកម្ម',btn_savesvc:'រក្សាទុកសេវាកម្ម',f_lookup2:'លេខអតិថិជន JK ឬលេខទូរស័ព្ទ',btn_search:'ស្វែងរក',
@@ -287,7 +317,15 @@ nopref:'មិនរើស',welcome_back:'សូមស្វាគមន៍វ�
 booked_ok:'បានទទួលការណាត់! ហាងនឹងបញ្ជាក់ជូន។',sent_ok:'បានផ្ញើសារ។',saved_ok:'បានរក្សាទុក។ អតិថិជនឃើញការផ្លាស់ប្ដូរឥឡូវនេះ។',
 not_found:'រកមិនឃើញអតិថិជនដែលមានលេខ ឬលេខទូរស័ព្ទនេះទេ។',reply_ph:'ឆ្លើយ…',btn_reply:'ឆ្លើយ',
 confirm:'បញ្ជាក់',done:'រួចរាល់',cancel:'បោះបង់',remove:'លុប',no_appts:'មិនទាន់មានការណាត់ទេ។',no_threads:'មិនទាន់មានសារទេ។',no_custs:'មិនទាន់មានអតិថិជនទេ។',
-announce_default:'',price_free:'សូមសួរតម្លៃនៅហាង',from_studio:'JK Nail Studio',you:'អ្នក'}
+announce_default:'',price_free:'សូមសួរតម្លៃនៅហាង',from_studio:'JK Nail Studio',you:'អ្នក',
+staff_login_intro:'សម្រាប់តែបុគ្គលិក។ សូមបញ្ចូលពាក្យសម្ងាត់បុគ្គលិក ដើម្បីបើកផ្នែកនេះ។',f_staffpw:'ពាក្យសម្ងាត់បុគ្គលិក',btn_login:'ចូល',btn_logout:'ចាកចេញ',wrong_pw:'ពាក្យសម្ងាត់មិនត្រឹមត្រូវ។ សូមព្យាយាមម្ដងទៀត។',
+s_mgr:'អ្នកគ្រប់គ្រង',mgr_pw_title:'ផ្លាស់ប្ដូរពាក្យសម្ងាត់បុគ្គលិក',f_curpw:'ពាក្យសម្ងាត់បច្ចុប្បន្ន',f_newpw:'ពាក្យសម្ងាត់ថ្មី',btn_changepw:'ផ្លាស់ប្ដូរពាក្យសម្ងាត់',pw_changed:'បានផ្លាស់ប្ដូរពាក្យសម្ងាត់។ សូមប្រើពាក្យសម្ងាត់ថ្មីនៅពេលចូលលើកក្រោយ។',pw_wrong_cur:'ពាក្យសម្ងាត់បច្ចុប្បន្នមិនត្រឹមត្រូវទេ។',
+sched_title:'កាលវិភាគបុគ្គលិក និងថ្ងៃឈប់សម្រាក',sched_intro:'កំណត់ម៉ោងធ្វើការប្រចាំសប្ដាហ៍ និងថ្ងៃឈប់សម្រាករបស់បុគ្គលិកម្នាក់ៗ។ ការកំណត់តាមថ្ងៃអាចសម្គាល់ថ្ងៃឈប់សម្រាក ឬផ្តល់ម៉ោងពិសេសសម្រាប់ថ្ងៃណាមួយ។ ការកក់ត្រូវបានទទួលយកតែនៅពេលហាងបើក និងបុគ្គលិកកំពុងធ្វើការប៉ុណ្ណោះ។',btn_savesched:'រក្សាទុកកាលវិភាគ',
+day_off:'ថ្ងៃឈប់សម្រាក',special_hours:'ម៉ោងពិសេសសម្រាប់ថ្ងៃមួយ',override_date:'ថ្ងៃ',btn_addoverride:'បន្ថែមថ្ងៃ',
+unavail_day:'{staff} មិនអាចទទួលបាននៅថ្ងៃនោះទេ។',unavail_time:'{staff} មិនអាចទទួលបាននៅម៉ោងនោះទេ។',next_avail:'ពេលទំនេរបន្ទាប់',book_suggested:'កក់ពេលនេះជំនួសវិញ',shop_closed_msg:'ហាងបិទនៅម៉ោងនោះ។ សូមជ្រើសពេលក្នុងម៉ោងបើករបស់យើង។',
+err_required:'សូមបំពេញឈ្មោះ លេខទូរស័ព្ទ និងអ៊ីមែលរបស់អ្នក — ទាំងបីសុទ្ធតែត្រូវការ។',err_phone:'សូមបញ្ចូលលេខទូរស័ព្ទត្រឹមត្រូវ (យ៉ាងហោចណាស់ 7 ខ្ទង់)។',err_email:'សូមបញ្ចូលអាសយដ្ឋានអ៊ីមែលត្រឹមត្រូវ។',
+minutes:'នាទី',duration:'រយៈពេល (នាទី)',
+months:['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ']}
 };
 let lang = localStorage.getItem('jk-lang') || 'en';
 let shop = null;
@@ -313,16 +351,25 @@ function showTab(name){
 }
 function showStaffTab(name){
   document.querySelectorAll('[data-stab]').forEach(b=>b.classList.toggle('active', b.dataset.stab===name));
-  ['appts','msgs','hours','svcs','custs'].forEach(k=>{ document.getElementById('stab-'+k).style.display = k===name?'block':'none'; });
+  ['appts','msgs','hours','svcs','custs','mgr'].forEach(k=>{ document.getElementById('stab-'+k).style.display = k===name?'block':'none'; });
   loadStaff();
 }
 
 /* ============ Data ============ */
+let staffToken = localStorage.getItem('jk-staff-token') || '';
 async function api(path, method, body){
-  const r = await fetch(path, { method: method||'GET', headers:{'Content-Type':'application/json'}, body: body?JSON.stringify(body):undefined });
+  const headers = {'Content-Type':'application/json'};
+  if(path.startsWith('/api/staff/') && staffToken) headers['Authorization'] = 'Bearer '+staffToken;
+  const r = await fetch(path, { method: method||'GET', headers, body: body?JSON.stringify(body):undefined });
   const j = await r.json().catch(()=>({}));
-  if(!r.ok) throw new Error(j.error || ('HTTP '+r.status));
+  if(!r.ok){ const e = new Error(j.error || ('HTTP '+r.status)); e.status = r.status; e.data = j; throw e; }
   return j;
+}
+function fmtDateLong(dateStr){
+  const dt = new Date(dateStr+'T00:00:00Z');
+  if(isNaN(dt)) return dateStr;
+  const months = I[lang].months || I.en.months;
+  return I[lang].days[dt.getUTCDay()]+', '+dt.getUTCDate()+' '+months[dt.getUTCMonth()]+' '+dt.getUTCFullYear();
 }
 async function loadShop(){ shop = await api('/api/shop'); renderAll(); }
 
@@ -342,7 +389,7 @@ function renderAll(){
   }).join('');
   // services
   document.getElementById('services-list').innerHTML = shop.services.map(sv=>
-    '<div class="svc"><span>'+esc(lang==='km'&&sv.nameKm?sv.nameKm:sv.nameEn)+'</span><span class="price">'+(sv.price?esc(sv.price):t('price_free'))+'</span></div>').join('');
+    '<div class="svc"><span>'+esc(lang==='km'&&sv.nameKm?sv.nameKm:sv.nameEn)+(sv.durationMinutes?' <span class="muted">· '+sv.durationMinutes+' '+esc(t('minutes'))+'</span>':'')+'</span><span class="price">'+(sv.price?esc(sv.price):t('price_free'))+'</span></div>').join('');
   document.getElementById('payments-text').textContent = s.payments;
   // team
   document.getElementById('team-list').innerHTML = shop.staff.map(m=>
@@ -383,7 +430,7 @@ function renderBook(){
   document.getElementById('book-form').style.display = has?'block':'none';
   if(has && shop){
     document.getElementById('bk-who').textContent = me.customer.name+' · '+me.customer.jkid;
-    document.getElementById('bk-service').innerHTML = shop.services.map(sv=>'<option value="'+sv.id+'">'+esc(lang==='km'&&sv.nameKm?sv.nameKm:sv.nameEn)+'</option>').join('');
+    document.getElementById('bk-service').innerHTML = shop.services.map(sv=>'<option value="'+sv.id+'">'+esc(lang==='km'&&sv.nameKm?sv.nameKm:sv.nameEn)+(sv.durationMinutes?' · '+sv.durationMinutes+' '+esc(t('minutes')):'')+'</option>').join('');
     document.getElementById('bk-staff').innerHTML = ['none'].concat(shop.staff.map(m=>m.key)).map(k=>'<option value="'+k+'">'+(k==='none'?t('nopref'):staffName(k))+'</option>').join('');
   }
 }
@@ -407,7 +454,11 @@ async function doSignup(){
     me = r; localStorage.setItem('jk-me', JSON.stringify(me));
     out.innerHTML = '<div class="ok">'+(r.existing?esc(t('welcome_back'))+'<br>':'')+esc(t('your_id'))+': <b>'+esc(r.customer.jkid)+'</b></div>';
     renderAll();
-  }catch(e){ out.innerHTML = '<div class="err">'+esc(e.message)+'</div>'; }
+  }catch(e){
+    const code = e.data && e.data.code;
+    const msg = code==='missing_fields' ? t('err_required') : code==='invalid_phone' ? t('err_phone') : code==='invalid_email' ? t('err_email') : e.message;
+    out.innerHTML = '<div class="err">'+esc(msg)+'</div>';
+  }
 }
 async function doLookup(){
   const out = document.getElementById('lookup-result');
@@ -426,11 +477,33 @@ async function refreshMe(){
 }
 async function doBook(){
   const out = document.getElementById('book-result');
+  const pref = document.getElementById('bk-staff').value;
   try{
-    await api('/api/appointments','POST',{ jkid:me.customer.jkid, serviceId:document.getElementById('bk-service').value, staffPref:document.getElementById('bk-staff').value, date:document.getElementById('bk-date').value, time:document.getElementById('bk-time').value, notes:document.getElementById('bk-notes').value });
+    await api('/api/appointments','POST',{ jkid:me.customer.jkid, serviceId:document.getElementById('bk-service').value, staffPref:pref, date:document.getElementById('bk-date').value, time:document.getElementById('bk-time').value, notes:document.getElementById('bk-notes').value });
     out.innerHTML = '<div class="ok">'+esc(t('booked_ok'))+'</div>';
     await refreshMe(); renderAll();
-  }catch(e){ out.innerHTML = '<div class="err">'+esc(e.message)+'</div>'; }
+  }catch(e){
+    if(e.status===409 && e.data){
+      if(e.data.reason==='shop-closed'){
+        out.innerHTML = '<div class="err">'+esc(t('shop_closed_msg'))+'</div>';
+      } else {
+        let html = '<div class="err">'+esc((e.data.reason==='day-off' ? t('unavail_day') : t('unavail_time')).replace('{staff}', staffName(pref)));
+        const na = e.data.nextAvailable;
+        if(na){
+          html += '<br>'+esc(t('next_avail'))+': <b>'+esc(fmtDateLong(na.date))+' · '+esc(fmtTime(na.time))+'</b><br>'+
+            '<button class="btn small gold" onclick="bookSuggested(\''+na.date+'\',\''+na.time+'\')">'+esc(t('book_suggested'))+'</button>';
+        }
+        out.innerHTML = html+'</div>';
+      }
+    } else {
+      out.innerHTML = '<div class="err">'+esc(e.message)+'</div>';
+    }
+  }
+}
+function bookSuggested(date, time){
+  document.getElementById('bk-date').value = date;
+  document.getElementById('bk-time').value = time;
+  doBook();
 }
 async function doSendMessage(){
   const out = document.getElementById('msg-result');
@@ -444,8 +517,32 @@ async function doSendMessage(){
 }
 
 /* ============ Staff actions ============ */
+let schedules = null;
+function renderStaffGate(){
+  const logged = !!staffToken;
+  const lc = document.getElementById('staff-login-card');
+  const dk = document.getElementById('staff-desk');
+  if(lc) lc.style.display = logged ? 'none' : 'block';
+  if(dk) dk.style.display = logged ? 'block' : 'none';
+}
+async function doStaffLogin(){
+  const out = document.getElementById('staff-login-result');
+  try{
+    const r = await api('/api/staff/login','POST',{ password: document.getElementById('staff-pw').value });
+    staffToken = r.token; localStorage.setItem('jk-staff-token', staffToken);
+    document.getElementById('staff-pw').value = '';
+    out.innerHTML = '';
+    renderStaffGate(); loadStaff();
+  }catch(e){ out.innerHTML = '<div class="err">'+esc(t('wrong_pw'))+'</div>'; }
+}
+async function doStaffLogout(){
+  try{ await api('/api/staff/logout','POST',{}); }catch(e){}
+  staffToken = ''; localStorage.removeItem('jk-staff-token');
+  renderStaffGate();
+}
 async function loadStaff(){
-  if(!shop) return;
+  renderStaffGate();
+  if(!shop || !staffToken) return;
   try{
     const appts = await api('/api/staff/appointments');
     document.getElementById('staff-appts').innerHTML = appts.length ? appts.map(a=>
@@ -462,7 +559,10 @@ async function loadStaff(){
       '<div class="row2"><input id="rp-'+th.id+'" placeholder="'+esc(t('reply_ph'))+'"><button class="btn small" style="margin-top:0" onclick="doReply(\''+th.id+'\')">'+esc(t('btn_reply'))+'</button></div></div>').join('')
       : '<p class="muted">'+t('no_threads')+'</p>';
     await loadCustomers();
-  }catch(e){ /* staff endpoints unavailable */ }
+    try{ const sc = await api('/api/staff/schedules'); schedules = sc.schedules; renderSchedEditor(); }catch(e){}
+  }catch(e){
+    if(e.status===401){ staffToken=''; localStorage.removeItem('jk-staff-token'); renderStaffGate(); }
+  }
 }
 async function setStatus(id, status){ await api('/api/staff/appointments/'+id+'/status','POST',{status}); loadStaff(); }
 async function doReply(threadId){
@@ -470,6 +570,81 @@ async function doReply(threadId){
   if(!inp.value.trim()) return;
   await api('/api/staff/reply','POST',{ threadId, text: inp.value });
   loadStaff();
+}
+
+/* ============ Managers: password + schedules ============ */
+async function doChangePassword(){
+  const out = document.getElementById('mgr-pw-result');
+  try{
+    await api('/api/staff/password','POST',{ currentPassword: document.getElementById('mgr-curpw').value, newPassword: document.getElementById('mgr-newpw').value });
+    document.getElementById('mgr-curpw').value = '';
+    document.getElementById('mgr-newpw').value = '';
+    out.innerHTML = '<div class="ok">'+esc(t('pw_changed'))+'</div>';
+  }catch(e){
+    out.innerHTML = '<div class="err">'+esc(e.data && e.data.code==='wrong_current' ? t('pw_wrong_cur') : e.message)+'</div>';
+  }
+}
+function renderSchedEditor(){
+  const wrap = document.getElementById('sched-editor');
+  if(!wrap || !schedules || !shop) return;
+  const order = [1,2,3,4,5,6,0];
+  wrap.innerHTML = shop.staff.map(m=>{
+    const sc = schedules[m.key] || { weekly:[], overrides:[] };
+    const rows = order.map(d=>{
+      const w = (sc.weekly||[]).find(x=>x.day===d) || { day:d, start:'09:00', end:'19:00', off:false };
+      return '<div class="row2" style="align-items:end"><div><label>'+I[lang].days[d]+'</label><input type="time" id="sc-'+m.key+'-'+d+'-start" value="'+(w.start||'09:00')+'"></div>'+
+        '<div><label>–</label><input type="time" id="sc-'+m.key+'-'+d+'-end" value="'+(w.end||'19:00')+'"></div></div>'+
+        '<label style="margin-top:2px"><input type="checkbox" id="sc-'+m.key+'-'+d+'-off" style="width:auto" '+(w.off?'checked':'')+'> '+esc(t('day_off'))+'</label>';
+    }).join('');
+    const ovs = (sc.overrides||[]).map((o,i)=>
+      '<div class="svc"><span><b>'+esc(o.date)+'</b> — '+(o.off ? esc(t('day_off')) : (o.start ? esc(fmtTime(o.start))+' – '+esc(fmtTime(o.end)) : ''))+'</span><button class="btn small ghost" onclick="removeOverride(\''+m.key+'\','+i+')">'+esc(t('remove'))+'</button></div>').join('');
+    return '<div class="card" style="margin-bottom:10px"><h3 style="margin-top:0">'+esc(m.name)+'</h3>'+rows+
+      '<h3>'+esc(t('special_hours'))+'</h3>'+ovs+
+      '<div class="row2"><div><label>'+esc(t('override_date'))+'</label><input type="date" id="ov-'+m.key+'-date"></div>'+
+      '<div><label>'+esc(t('day_off'))+'</label><div><input type="checkbox" id="ov-'+m.key+'-off" style="width:auto;margin-top:10px"></div></div></div>'+
+      '<div class="row2"><div><label>'+esc(t('f_time'))+'</label><input type="time" id="ov-'+m.key+'-start"></div><div><label>–</label><input type="time" id="ov-'+m.key+'-end"></div></div>'+
+      '<button class="btn ghost small" onclick="addOverride(\''+m.key+'\')">'+esc(t('btn_addoverride'))+'</button></div>';
+  }).join('');
+}
+function collectWeekly(){
+  if(!schedules || !shop) return;
+  shop.staff.forEach(m=>{
+    const sc = schedules[m.key]; if(!sc) return;
+    sc.weekly = [0,1,2,3,4,5,6].map(d=>{
+      const s = document.getElementById('sc-'+m.key+'-'+d+'-start');
+      const e = document.getElementById('sc-'+m.key+'-'+d+'-end');
+      const o = document.getElementById('sc-'+m.key+'-'+d+'-off');
+      if(!s || !e || !o) return (sc.weekly||[]).find(x=>x.day===d) || { day:d, start:'09:00', end:'19:00', off:false };
+      return { day:d, start: s.value || '09:00', end: e.value || '19:00', off: o.checked };
+    });
+  });
+}
+function addOverride(key){
+  collectWeekly();
+  const dEl = document.getElementById('ov-'+key+'-date');
+  if(!dEl || !dEl.value) return;
+  const off = document.getElementById('ov-'+key+'-off').checked;
+  const start = document.getElementById('ov-'+key+'-start').value;
+  const end = document.getElementById('ov-'+key+'-end').value;
+  schedules[key].overrides = (schedules[key].overrides||[]).filter(o=>o.date!==dEl.value);
+  schedules[key].overrides.push({ date: dEl.value, off, start: off ? '' : start, end: off ? '' : end });
+  schedules[key].overrides.sort((a,b)=>a.date.localeCompare(b.date));
+  renderSchedEditor();
+}
+function removeOverride(key, i){
+  collectWeekly();
+  schedules[key].overrides.splice(i,1);
+  renderSchedEditor();
+}
+async function saveSchedules(){
+  collectWeekly();
+  const out = document.getElementById('sched-result');
+  try{
+    const r = await api('/api/staff/schedules','PUT',{ schedules });
+    schedules = r.schedules;
+    out.innerHTML = '<div class="ok">'+esc(t('saved_ok'))+'</div>';
+    renderSchedEditor();
+  }catch(e){ out.innerHTML = '<div class="err">'+esc(e.message)+'</div>'; }
 }
 async function loadCustomers(){
   const qEl = document.getElementById('cust-q');
@@ -515,14 +690,15 @@ function renderServicesEditor(){
   wrap.innerHTML = shop.services.map((sv,i)=>
     '<div class="row2"><div><label>EN</label><input id="se-en-'+i+'" value="'+esc(sv.nameEn)+'"></div>'+
     '<div><label>KM</label><input id="se-km-'+i+'" value="'+esc(sv.nameKm||'')+'"></div></div>'+
-    '<label>Price</label><input id="se-price-'+i+'" value="'+esc(sv.price||'')+'" placeholder="$ / ៛"><input type="hidden" id="se-id-'+i+'" value="'+sv.id+'">').join('');
+    '<div class="row2"><div><label>Price</label><input id="se-price-'+i+'" value="'+esc(sv.price||'')+'" placeholder="$ / ៛"></div>'+
+    '<div><label>'+esc(t('duration'))+'</label><input id="se-dur-'+i+'" type="number" min="5" max="480" step="5" value="'+(sv.durationMinutes||60)+'"></div></div><input type="hidden" id="se-id-'+i+'" value="'+sv.id+'">').join('');
 }
 function addServiceRow(){
-  shop.services.push({ id:'', nameEn:'', nameKm:'', price:'' });
+  shop.services.push({ id:'', nameEn:'', nameKm:'', price:'', durationMinutes:60 });
   renderServicesEditor();
 }
 async function saveServices(){
-  const services = shop.services.map((sv,i)=>({ id:document.getElementById('se-id-'+i).value, nameEn:document.getElementById('se-en-'+i).value, nameKm:document.getElementById('se-km-'+i).value, price:document.getElementById('se-price-'+i).value }));
+  const services = shop.services.map((sv,i)=>({ id:document.getElementById('se-id-'+i).value, nameEn:document.getElementById('se-en-'+i).value, nameKm:document.getElementById('se-km-'+i).value, price:document.getElementById('se-price-'+i).value, durationMinutes:parseInt(document.getElementById('se-dur-'+i).value,10)||60 }));
   shop.services = await api('/api/staff/services','PUT',{ services });
   document.getElementById('svcs-result').innerHTML = '<div class="ok">'+esc(t('saved_ok'))+'</div>';
   renderAll();
